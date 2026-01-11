@@ -1,0 +1,28 @@
+INFO:     Will watch for changes in these directories: ['/home/flora/sbom-platform/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [157641] using WatchFiles
+INFO:     Started server process [157650]
+INFO:     Waiting for application startup.
+2026-01-11 09:35:43,595 - app.main - INFO - Starting SBOM Platform v1.0.0...
+2026-01-11 09:35:43,721 - app.main - INFO - Database tables created/verified
+2026-01-11 09:35:43,721 - app.main - INFO - Upload directory: ../uploads
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51146 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51146 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51146 - "GET /api/policies/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51146 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56384 - "OPTIONS /api/upload/directory HTTP/1.1" 200 OK
+2026-01-11 09:36:30,272 - app.api.endpoints.upload - INFO - Created temp directory: /tmp/sbom_upload_95vzk75g
+2026-01-11 09:36:30,273 - app.services.sbom_generator - INFO - Generating SBOM for /tmp/sbom_upload_95vzk75g (type: directory)
+2026-01-11 09:36:34,070 - app.services.sbom_generator - INFO - Syft found 0 components in /tmp/sbom_upload_95vzk75g. Falling back to mock data for demonstration.
+2026-01-11 09:36:34,070 - app.services.vulnerability_scanner - INFO - Scanning vulnerabilities for /tmp/sbom_upload_95vzk75g
+INFO:     127.0.0.1:56384 - "POST /api/upload/directory HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50840 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44704 - "GET /api/scan/history?limit=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44704 - "GET /api/policies/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44704 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+2026-01-11 09:37:47,623 - app.api.endpoints.upload - INFO - Created temp directory: /tmp/sbom_upload_eadqzozc
+2026-01-11 09:37:47,624 - app.services.sbom_generator - INFO - Generating SBOM for /tmp/sbom_upload_eadqzozc (type: directory)
+2026-01-11 09:37:49,385 - app.services.sbom_generator - INFO - Syft found 0 components in /tmp/sbom_upload_eadqzozc. Falling back to mock data for demonstration.
+2026-01-11 09:37:49,385 - app.services.vulnerability_scanner - INFO - Scanning vulnerabilities for /tmp/sbom_upload_eadqzozc
+INFO:     127.0.0.1:36438 - "POST /api/upload/directory HTTP/1.1" 200 OK

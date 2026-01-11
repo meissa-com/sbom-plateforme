@@ -1,0 +1,85 @@
+INFO:     Will watch for changes in these directories: ['/home/flora/sbom-platform/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [139197] using WatchFiles
+INFO:     Started server process [139199]
+INFO:     Waiting for application startup.
+2026-01-08 09:59:21,628 - app.main - INFO - Starting SBOM Platform v1.0.0...
+2026-01-08 09:59:21,655 - app.main - INFO - Database tables created/verified
+2026-01-08 09:59:21,655 - app.main - INFO - Testing tools availability...
+2026-01-08 09:59:21,691 - app.main - INFO - ✅ Syft is available
+2026-01-08 09:59:21,748 - app.main - INFO - ✅ Grype is available
+INFO:     Application startup complete.
+INFO:     127.0.0.1:52004 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52014 - "GET /api/tools/status HTTP/1.1" 200 OK
+2026-01-08 10:00:14,444 - app.main - INFO - Testing scan for target: nginx:alpine
+2026-01-08 10:00:14,445 - app.services.sbom_generator - INFO - Generating SBOM for nginx:alpine (type: docker)
+2026-01-08 10:00:19,617 - app.services.vulnerability_scanner - INFO - Scanning vulnerabilities for nginx:alpine
+INFO:     127.0.0.1:49710 - "POST /api/scan/test?target=nginx:alpine HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38588 - "GET /docs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38588 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53516 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53532 - "GET /api/dashboard/stats HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53540 - "GET /api/tools/status HTTP/1.1" 200 OK
+2026-01-08 10:19:09,799 - app.main - INFO - Testing scan for target: nginx:alpine
+2026-01-08 10:19:09,799 - app.services.sbom_generator - INFO - Generating SBOM for nginx:alpine (type: docker)
+2026-01-08 10:19:14,998 - app.services.vulnerability_scanner - INFO - Scanning vulnerabilities for nginx:alpine
+INFO:     127.0.0.1:50810 - "POST /api/scan/test?target=nginx:alpine HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'app/services/sbom_generator.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [139199]
+INFO:     Started server process [140336]
+INFO:     Waiting for application startup.
+2026-01-08 10:25:17,070 - app.main - INFO - Starting SBOM Platform v1.0.0...
+2026-01-08 10:25:17,099 - app.main - INFO - Database tables created/verified
+2026-01-08 10:25:17,099 - app.main - INFO - Testing tools availability...
+ERROR:    Traceback (most recent call last):
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 566, in __aenter__
+    await self._router.startup()
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 654, in startup
+    await handler()
+  File "/home/flora/sbom-platform/backend/app/main.py", line 56, in startup
+    if sbom_generator.test_syft():
+AttributeError: 'SBOMGenerator' object has no attribute 'test_syft'
+
+ERROR:    Application startup failed. Exiting.
+WARNING:  WatchFiles detected changes in 'app/services/risk_calculator.py'. Reloading...
+INFO:     Started server process [140342]
+INFO:     Waiting for application startup.
+2026-01-08 10:25:31,808 - app.main - INFO - Starting SBOM Platform v1.0.0...
+2026-01-08 10:25:31,836 - app.main - INFO - Database tables created/verified
+2026-01-08 10:25:31,836 - app.main - INFO - Testing tools availability...
+ERROR:    Traceback (most recent call last):
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 566, in __aenter__
+    await self._router.startup()
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 654, in startup
+    await handler()
+  File "/home/flora/sbom-platform/backend/app/main.py", line 56, in startup
+    if sbom_generator.test_syft():
+AttributeError: 'SBOMGenerator' object has no attribute 'test_syft'
+
+ERROR:    Application startup failed. Exiting.
+WARNING:  WatchFiles detected changes in 'app/api/endpoints/scan.py'. Reloading...
+INFO:     Started server process [140348]
+INFO:     Waiting for application startup.
+2026-01-08 10:25:45,604 - app.main - INFO - Starting SBOM Platform v1.0.0...
+2026-01-08 10:25:45,630 - app.main - INFO - Database tables created/verified
+2026-01-08 10:25:45,630 - app.main - INFO - Testing tools availability...
+ERROR:    Traceback (most recent call last):
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 677, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 566, in __aenter__
+    await self._router.startup()
+  File "/home/flora/sbom-platform/backend/venv/lib/python3.10/site-packages/starlette/routing.py", line 654, in startup
+    await handler()
+  File "/home/flora/sbom-platform/backend/app/main.py", line 56, in startup
+    if sbom_generator.test_syft():
+AttributeError: 'SBOMGenerator' object has no attribute 'test_syft'
+
+ERROR:    Application startup failed. Exiting.
+INFO:     Stopping reloader process [139197]
